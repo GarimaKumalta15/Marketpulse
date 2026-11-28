@@ -1,0 +1,5 @@
+{% macro stars(r) %}<span class="stars" style="--p:{{ (r/5*100)|round }}%">★★★★★</span>{% endmacro %}
+{% macro card(p, src="", reason="") %}<div class="pc"><a class="pa" href="{{ url_for('product', pid=p.id, src=src) if src else url_for('product', pid=p.id) }}"><div class="pimg"><img loading="lazy" src="{{ img(p.id) }}" alt="{{ p.name }}">{% if p|off >= 20 %}<span class="badge">{{ p|off }}% off</span>{% endif %}</div>
+<div class="pt">{{ p.name }}</div><div>{{ stars(p.rating) }} <span class="muted small">{{ p.nrev }}</span></div><div class="pp"><span class="sym">{{ cur }}</span><span class="big">{{ p.price|money }}</span> <span class="mrp">{{ cur }}{{ p.mrp|money }}</span></div>
+<div class="muted small">Sold by {{ p.shop_name }}</div>{% if reason %}<div class="why">{{ reason }}</div>{% endif %}</a>
+<div class="pact"><button class="btn sm" data-add="{{ p.id }}" data-src="{{ src }}">Add to cart</button>{% if role=='customer' %}<button class="heart {{ 'on' if p.id in wl }}" data-wish="{{ p.id }}" title="Save to wishlist"></button>{% endif %}</div></div>{% endmacro %}

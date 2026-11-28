@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_m.html" import card, stars with context %}{% block content %}
+<div class="layout"><form class="box filters" method="get"><input type="hidden" name="q" value="{{ f.get('q','') }}">
+<h3 style="margin-top:0">Category</h3><ul><li><a class="{{ '' if f.get('cat') else 'on' }}" href="{{ url_for('search', q=f.get('q','')) }}">All categories</a></li>{% for c in cats %}<li><a class="{{ 'on' if f.get('cat')|string==c.id|string }}" href="{{ url_for('search', cat=c.id, q=f.get('q','')) }}">{{ c.name }}</a></li>{% endfor %}</ul>
+{% if f.get('cat') %}<input type="hidden" name="cat" value="{{ f.get('cat') }}">{% endif %}
+<h3>Brand</h3>{% for b in brands %}<label><input type="checkbox" name="brand" value="{{ b.brand }}" {{ 'checked' if b.brand in sel }}> {{ b.brand }} <span class="muted small">({{ b.n }})</span></label>{% endfor %}
+<h3>Price ({{ cur }})</h3><div class="row"><input type="number" name="min" value="{{ f.get('min','') }}" placeholder="Min"> <input type="number" name="max" value="{{ f.get('max','') }}" placeholder="Max"></div>
+<h3>Customer rating</h3>{% for r in [4,3] %}<label><input type="radio" name="rating" value="{{ r }}" {{ 'checked' if f.get('rating')|string==r|string }}> {{ stars(r) }} &amp; up</label>{% endfor %}
+<h3>Sort by</h3><select name="sort"><option value="">Featured</option><option value="low" {{ 'selected' if f.get('sort')=='low' }}>Price: low to high</option><option value="high" {{ 'selected' if f.get('sort')=='high' }}>Price: high to low</option><option value="rating" {{ 'selected' if f.get('sort')=='rating' }}>Avg. customer review</option><option value="new" {{ 'selected' if f.get('sort')=='new' }}>Newest arrivals</option></select>
+<button class="btn full">Apply filters</button></form>
+<div><div class="box" style="margin-bottom:12px"><b>{{ total }} results</b>{% if f.get('q') %} for "<span style="color:#c7511f">{{ f.get('q') }}</span>"{% endif %}{% if did %} &middot; Did you mean <a href="{{ url_for('search', q=did) }}"><b>{{ did }}</b></a>?{% endif %}</div>
+<div class="grid">{% for p in items %}{{ card(p) }}{% else %}<div class="box">No products match your filters.</div>{% endfor %}</div>
+{% if pages>1 %}<div class="pager">{% for n in range(1, pages+1) %}<a class="{{ 'on' if n==page }}" href="{{ url_for('search', page=n, **args) }}">{{ n }}</a>{% endfor %}</div>{% endif %}</div></div>{% endblock %}

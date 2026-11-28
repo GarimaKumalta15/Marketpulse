@@ -1,0 +1,16 @@
+{% extends "portal.html" %}{% block body %}<h1>{{ title }}</h1>
+<div class="kpis">{% for l, v_, s in spec.kpis %}<div class="kpi"><small>{{ l }}</small><b>{{ v_ }}</b><small>{{ s }}</small></div>{% endfor %}</div>
+<div class="ins"><h3>Key insights</h3><ul>{% for i in spec.insights %}<li>{{ i }}</li>{% endfor %}</ul></div>
+<div class="cg">{% for c in spec.charts %}<div class="box {{ 's2' if c.span==2 }}"><h3>{{ c.title }}</h3><div class="ch"><canvas id="{{ c.id }}"></canvas></div>{% if c.note %}<div class="note">{{ c.note }}</div>{% endif %}</div>{% endfor %}
+{% for t in spec.tables %}<div class="box {{ 's2' if t.span==2 }}"><h3>{{ t.title }}</h3><div class="tw"><table><tr>{% for h in t.cols %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for r in t.rows %}<tr>{% for cell in r %}{% if t.heat and loop.index>2 and cell is number %}<td style="background:rgba(20,110,180,{{ (cell/100*0.85)|round(2) }});color:{{ '#fff' if cell>55 else '#111' }}">{{ cell }}%</td>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</table></div>{% if t.note %}<div class="note muted small" style="margin-top:6px">{{ t.note }}</div>{% endif %}</div>{% endfor %}</div>
+<script>
+const PAL=["#146eb4","#f08804","#2e8b57","#c7511f","#37475a","#7a9cc6","#e0b040","#8f3f3f","#5aa9a0","#b58db6"];Chart.defaults.font.family='"Segoe UI",Arial,sans-serif';
+{{ spec.charts|tojson|safe }}.forEach(c=>{const type=c.type==='hbar'?'bar':c.type, dn=c.type==='doughnut';
+ const ds=c.datasets.map((d,i)=>{const col=d.color||PAL[i%PAL.length];const o={label:d.label,data:d.data,borderColor:dn?'#fff':col,backgroundColor:dn?PAL:(d.fill?col+'33':col),borderWidth:c.type==='line'?2:1,tension:.3,pointRadius:c.type==='line'?(d.points?6:0):(c.type==='scatter'?6:3),spanGaps:false,fill:d.fill||false};
+  if(d.dash)o.borderDash=[6,4];if(d.points&&c.type==='line')o.showLine=false;return o});
+ const opt={responsive:true,maintainAspectRatio:false,indexAxis:c.type==='hbar'?'y':'x',plugins:{legend:{display:ds.length>1||dn,position:'bottom'},tooltip:{callbacks:{label:x=>{const r=x.raw;return r&&r.label?`${r.label}: (${r.x}, ${r.y})`:`${x.dataset.label||x.label}: ${Number(x.parsed.y??x.parsed.x??x.parsed).toLocaleString('en-IN')}`}}}}};
+ if(!dn)opt.scales={x:{stacked:c.stacked,grid:{display:false}},y:{stacked:c.stacked,beginAtZero:c.type!=='scatter'}};
+ if(c.type==='scatter')opt.scales={x:{title:{display:true,text:c.id==='v1'?'Return rate (%)':'Average rating'}},y:{title:{display:true,text:c.id==='v1'?'Revenue ({{ cur }})':'Units sold'}}};
+ new Chart(document.getElementById(c.id),{type,data:{labels:c.labels,datasets:ds},options:opt})});
+</script>{% endblock %}

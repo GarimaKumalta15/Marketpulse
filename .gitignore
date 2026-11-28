@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.db
+static/products/
+!static/placeholder.svg
+powerbi_export/
+.venv/
+venv/
+.idea/
+.vscode/

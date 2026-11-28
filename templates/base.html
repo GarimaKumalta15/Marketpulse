@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf" content="{{ csrf_token }}"><title>{% block title %}MarketPulse.in: Online Shopping for Electronics, Fashion, Home & more{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header class="top"><a class="logo" href="/">Market<b>Pulse</b>.in</a><div class="deliver">Deliver to<b>{{ city }}</b></div>
+<div class="sw"><form class="sbar" action="{{ url_for('search') }}" autocomplete="off"><select name="cat"><option value="">All</option>{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if request.args.get('cat')|string==c.id|string }}>{{ c.name }}</option>{% endfor %}</select><input name="q" value="{{ request.args.get('q','') }}" placeholder="Search MarketPulse.in"><button aria-label="Search">&#128269;</button></form><div id="sg" class="sg" hidden></div></div>
+{% if me %}<a class="tl" href="{{ url_for({'admin':'admin','vendor':'seller'}.get(role,'orders')) }}"><small>Hello, {{ me }}</small><b>{{ {'admin':'Admin portal','vendor':'Seller portal'}.get(role,'Account') }}</b></a>
+{% if role=='customer' %}<a class="tl" href="/orders">Returns<b>& Orders</b></a><a class="tl" href="/wishlist">Your<b>Wishlist</b></a>{% endif %}<a class="tl" href="/logout">Sign out<b>&nbsp;</b></a>
+{% else %}<a class="tl" href="/login">Hello, sign in<b>Account</b></a><a class="tl" href="/register?role=vendor">Become a<b>Seller</b></a>{% endif %}
+<a class="cartb" href="/cart"><span>{{ cart_count }}</span> Cart</a></header>
+<nav class="sub"><a href="/search">All products</a>{% for c in cats %}<a href="{{ url_for('search', cat=c.id) }}">{{ c.name }}</a>{% endfor %}<a href="{{ url_for('search', sort='rating') }}">Top rated</a></nav>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer><div class="up"><a href="#" onclick="window.scrollTo(0,0);return false">Back to top</a></div><div class="cols"><div><h4>Get to know us</h4><a>About MarketPulse</a><a>Careers</a><a>Press</a></div>
+<div><h4>Sell with us</h4><a href="/register?role=vendor">Become a seller</a><a href="/login">Seller portal</a></div><div><h4>Help</h4><a>Your orders</a><a>Returns &amp; refunds</a><a>Contact us</a></div><div><h4>Shop by category</h4>{% for c in cats[:5] %}<a href="{{ url_for('search', cat=c.id) }}">{{ c.name }}</a>{% endfor %}</div></div>
+<div class="cp">&copy; 2026 MarketPulse. A multivendor marketplace and analytics project.</div></footer>
+<div id="toast"></div>
+<button id="chatfab" aria-label="Open shopping assistant"><span class="dot"></span>Ask MarketPulse AI</button>
+<div id="chat" hidden><div class="ch-h"><div><b>MarketPulse AI</b><div class="small">Shopping assistant</div></div><button id="chatx" aria-label="Close">&times;</button></div><div id="chatlog"></div><div id="chips"></div>
+<form id="chatform"><input id="chatin" placeholder="Try: best earbuds under 2000" autocomplete="off"><button class="btn o sm">Send</button></form></div>
+<script>window.CUR="{{ cur }}"</script><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

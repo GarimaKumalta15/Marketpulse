@@ -1,0 +1,14 @@
+# Render.com blueprint. NOTE: free instances have an ephemeral disk, so the demo database is rebuilt on every deploy/restart.
+services:
+  - type: web
+    name: marketpulse
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python generate_data.py
+    startCommand: gunicorn -w 2 app:app
+    envVars:
+      - key: MARKETPULSE_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.3

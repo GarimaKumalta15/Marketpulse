@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% from "_m.html" import card with context %}{% block content %}<h1>Your Wishlist</h1><div class="grid">{% for p in items %}{{ card(p) }}{% else %}<div class="box">Nothing saved yet.</div>{% endfor %}</div>{% endblock %}
