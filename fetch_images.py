@@ -73,7 +73,7 @@ def main():
     ap.add_argument("--skip-existing", action="store_true")
     a = ap.parse_args()
     src = a.source or ("pexels" if a.key else "openverse")
-    if not os.path.exists(DB):
+    if not os.path.exists(DB) and (a.key or a.folder or src != "pexels"):
         sys.exit("marketplace.db not found. Run python generate_data.py first.")
     if src == "pexels" and not a.key and not a.folder:
         sys.exit("Pexels needs a free API key: python fetch_images.py --key YOUR_KEY   (get one at https://www.pexels.com/api/)")
