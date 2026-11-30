@@ -1,4 +1,5 @@
 # MarketPulse: a multivendor marketplace with an analytics and recommendation engine
+![CI](https://github.com/GarimaKumalta15/Marketpulse-/actions/workflows/ci.yml/badge.svg)
 
 ![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
 
