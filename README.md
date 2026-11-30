@@ -1,8 +1,5 @@
 # MarketPulse: a multivendor marketplace with an analytics and recommendation engine
 ![CI](https://github.com/GarimaKumalta15/Marketpulse-/actions/workflows/ci.yml/badge.svg)
-
-![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
-
 A portfolio project that combines a working three-portal marketplace (buyer storefront, Seller Central, Admin Console) with a data-analytics layer built on the data the marketplace generates. Built to show **data analysis methodology** (data quality, RFM, cohorts, basket analysis, forecasting, anomaly detection, recommender evaluation with confidence intervals) on top of a realistic application.
 
 > **Be upfront about three things** when you present it: (1) the default data is **synthetic**; (2) a pipeline for the **real public Olist dataset** is included (see below), but you must run it and write your own findings; (3) the chat assistant is rule-based and the recommender is classical machine learning, not a large language model.
