@@ -1,4 +1,5 @@
 # MarketPulse: a multivendor marketplace with an analytics and recommendation engine
+**Live demo:** https://your-link.onrender.com
 ![CI](https://github.com/GarimaKumalta15/Marketpulse-/actions/workflows/ci.yml/badge.svg)
 A portfolio project that combines a working three-portal marketplace (buyer storefront, Seller Central, Admin Console) with a data-analytics layer built on the data the marketplace generates. Built to show **data analysis methodology** (data quality, RFM, cohorts, basket analysis, forecasting, anomaly detection, recommender evaluation with confidence intervals) on top of a realistic application.
 
